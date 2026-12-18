@@ -1,0 +1,26 @@
+Toplam 12, calisan 5, bozuk 7
+
+OK    1 360 mncdn []
+      TAMAM | https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8
+XX    2 TV24 mncdn []
+      ULASILAMADI URLError | https://tv24-live.lg.mncdn.com/tv24_turkmedya/live.m3u8
+OK    3 TV4 mncdn []
+      TAMAM | https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8
+XX    4 TRT3 medya []
+      ULASILAMADI URLError | https://tv-trt3.medya.trt.com.tr/master.m3u8
+OK    5 TRT Haber kontrol []
+      TAMAM | https://tv-trthaber.medya.trt.com.tr/master.m3u8
+XX    6 Kanal7 referer []
+      PARCA HATA 401 | https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8
+XX    7 TGRT referer []
+      PARCA HATA 404 | https://canli.tgrthaber.com/tgrt.m3u8
+OK    8 StarInt HD []
+      TAMAM | https://livestar.siliconweb.com/starvod/star_int/star_inthd.m3u8
+XX    9 Ekol TV []
+      DONUK (liste ilerlemiyor) | https://ekoltv-live.ercdn.net/ekoltv/ekoltv.m3u8
+OK   10 Agro fatih []
+      TAMAM | https://agro.fatihdemirsoy.com:8181/memfs/master.m3u8
+XX   11 TLC dogus referer []
+      BITMIS (canli degil) | https://dogus.daioncdn.net/tlc/tlc.m3u8?app=web
+XX   12 DMAX dogus referer []
+      BITMIS (canli degil) | https://dogus.daioncdn.net/dmax/dmax.m3u8?app=web
