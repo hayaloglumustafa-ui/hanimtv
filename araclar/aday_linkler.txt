@@ -1,0 +1,12 @@
+360 mncdn | https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8 |
+TV24 mncdn | https://tv24-live.lg.mncdn.com/tv24_turkmedya/live.m3u8 |
+TV4 mncdn | https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8 |
+TRT3 medya | https://tv-trt3.medya.trt.com.tr/master.m3u8 |
+TRT Haber kontrol | https://tv-trthaber.medya.trt.com.tr/master.m3u8 |
+Kanal7 referer | https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8 | https://www.kanal7.com/
+TGRT referer | https://canli.tgrthaber.com/tgrt.m3u8 | https://www.tgrthaber.com/
+StarInt HD | https://livestar.siliconweb.com/starvod/star_int/star_inthd.m3u8 |
+Ekol TV | https://ekoltv-live.ercdn.net/ekoltv/ekoltv.m3u8 | https://www.ekoltv.com.tr/
+Agro fatih | https://agro.fatihdemirsoy.com:8181/memfs/master.m3u8 |
+TLC dogus referer | https://dogus.daioncdn.net/tlc/tlc.m3u8?app=web | https://www.tlctv.com.tr/
+DMAX dogus referer | https://dogus.daioncdn.net/dmax/dmax.m3u8?app=web | https://www.dmax.com.tr/

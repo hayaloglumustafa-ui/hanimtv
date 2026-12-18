@@ -68,7 +68,16 @@ def kanal(k):
     iyi = any(r.startswith("TAMAM") for _, r in sonuc)
     return k["no"], k["name"], k.get("kategori", ""), iyi, sonuc
 
-d = json.load(open(sys.argv[1]))["kanallar"]
+if sys.argv[1].endswith(".txt"):
+    d = []
+    for i, x in enumerate(open(sys.argv[1])):
+        p = x.strip().split("|")
+        if len(p) >= 2:
+            k = {"no": i + 1, "name": p[0].strip(), "urls": [p[1].strip()]}
+            if len(p) > 2 and p[2].strip(): k["basliklar"] = {"Referer": p[2].strip(), "Origin": p[2].strip().rstrip("/")}
+            d.append(k)
+else:
+    d = json.load(open(sys.argv[1]))["kanallar"]
 with cf.ThreadPoolExecutor(24) as ex: hepsi = sorted(ex.map(kanal, d))
 import os
 with open("kanal_rapor.txt", "w") as f:

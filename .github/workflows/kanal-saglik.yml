@@ -1,6 +1,9 @@
 name: Kanal saglik
 on:
   workflow_dispatch:
+    inputs:
+      liste:
+        default: "app/src/main/assets/kanallar.json"
   push:
     branches: [main]
     paths: ["araclar/kanal_saglik.py", "araclar/tetik.txt"]
@@ -12,7 +15,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: python3 araclar/kanal_saglik.py app/src/main/assets/kanallar.json; head -3 kanal_rapor.txt
+      - run: python3 araclar/kanal_saglik.py ${{ github.event.inputs.liste || 'app/src/main/assets/kanallar.json' }}; head -3 kanal_rapor.txt
       - run: |
           git config user.name "hanimtv-derleyici"; git config user.email "actions@github.com"
           git checkout -B test-sonucu && git add -f kanal_rapor.txt && git commit -qm "Kanal raporu" && git push -f origin test-sonucu
