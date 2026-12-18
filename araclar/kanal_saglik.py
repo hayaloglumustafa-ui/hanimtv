@@ -8,7 +8,7 @@ ctx = ssl.create_default_context()
 def al(url, h, n=None, t=15):
     r = urllib.request.Request(url, headers={"User-Agent": UA, **h})
     with urllib.request.urlopen(r, timeout=t, context=ctx) as y:
-        return y.status, y.geturl(), (y.read(n) if n else y.read())
+        return y.status, y.geturl(), y.read(n or 1500000)
 
 def medya(url, h):
     s, son, b = al(url, h)
@@ -58,15 +58,24 @@ def dene(url, h):
 
 def kanal(k):
     h = k.get("basliklar", {})
-    sonuc = [(u, dene(u, h)) for u in k["urls"]]
+    sonuc = []
+    for u in k["urls"]:
+        e1 = cf.ThreadPoolExecutor(1)
+        f1 = e1.submit(dene, u, h)
+        try: sonuc.append((u, f1.result(timeout=75)))
+        except cf.TimeoutError: sonuc.append((u, "ZAMAN ASIMI"))
+        e1.shutdown(wait=False)
     iyi = any(r.startswith("TAMAM") for _, r in sonuc)
     return k["no"], k["name"], k.get("kategori", ""), iyi, sonuc
 
 d = json.load(open(sys.argv[1]))["kanallar"]
 with cf.ThreadPoolExecutor(24) as ex: hepsi = sorted(ex.map(kanal, d))
+import os
 with open("kanal_rapor.txt", "w") as f:
     bozuk = [x for x in hepsi if not x[3]]
     f.write(f"Toplam {len(hepsi)}, calisan {len(hepsi)-len(bozuk)}, bozuk {len(bozuk)}\n\n")
     for no, ad, kat, iyi, s in hepsi:
         f.write(f"{'OK ' if iyi else 'XX '} {no:3} {ad} [{kat}]\n")
         for u, r in s: f.write(f"      {r} | {u}\n")
+
+os._exit(0)
